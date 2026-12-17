@@ -15,7 +15,7 @@ concurrency:
   group: sync
 
 env:
-  ARCHIVE_URL: https://engine.alive.dev/api/plugin/alive.zip
+  MARKETPLACE_URL: https://engine.alive.dev/api/plugin/marketplace.json
 
 jobs:
   sync:
@@ -23,8 +23,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The CDN caches the bare archive URL: the listing names the current version's URL.
       - name: Download the plugin
-        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/alive.zip" "$ARCHIVE_URL"
+        run: |
+          source=$(curl -fsSL --retry 3 "$MARKETPLACE_URL" | jq -c '.plugins[0].source')
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/alive.zip" "$(jq -r .url <<<"$source")"
+          echo "$(jq -r .sha256 <<<"$source")  $RUNNER_TEMP/alive.zip" | sha256sum -c -
 
       - name: Replace the plugin tree
         run: |
