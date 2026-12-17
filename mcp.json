@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "alive": {
+      "type": "streamable-http",
+      "url": "https://engine.alive.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://engine.alive.dev/api/mcp/oauth/authorize",
+            "tokenUrl": "https://engine.alive.dev/api/mcp/oauth/token",
+            "registrationUrl": "https://engine.alive.dev/api/mcp/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

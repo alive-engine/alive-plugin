@@ -1,0 +1,40 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "alive",
+  "version": "1.0.0",
+  "description": "Work in Alive from your assistant: rooms, files, views, the Estate, agents and deployments, with the skills Alive agents use. Connects to engine.alive.dev.",
+  "author": {
+    "name": "Alive"
+  },
+  "homepage": "https://docs.alive.dev/start/plugin/",
+  "keywords": [
+    "alive",
+    "agents",
+    "automation",
+    "mcp",
+    "dashboards",
+    "knowledge"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Alive",
+        "shortDescription": "Agents, rooms and automations",
+        "longDescription": "Connects your assistant to Alive at engine.alive.dev and adds the skills Alive agents use. Build dashboards, decks, sites, applets, spreadsheets, boards and wikis in a room, curate the Estate, and set up deployments that run on a schedule or on events.",
+        "developerName": "Alive",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://docs.alive.dev/start/plugin/",
+        "privacyPolicyURL": "https://alive.dev/privacy",
+        "termsOfServiceURL": "https://alive.dev/terms",
+        "logo": "assets/logo.svg",
+        "composerIcon": "assets/logo.svg",
+        "defaultPrompt": [
+          "List my Alive rooms and what runs in each",
+          "Build a dashboard in my Alive room",
+          "Find what my Alive Estate says about this topic"
+        ]
+      }
+    }
+  }
+}

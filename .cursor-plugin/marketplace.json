@@ -1,0 +1,14 @@
+{
+  "name": "alive",
+  "description": "The Alive plugin for engine.alive.dev.",
+  "owner": {
+    "name": "Alive"
+  },
+  "plugins": [
+    {
+      "name": "alive",
+      "description": "Work in Alive from your assistant: rooms, files, views, the Estate, agents and deployments, with the skills Alive agents use. Connects to engine.alive.dev.",
+      "source": "./"
+    }
+  ]
+}

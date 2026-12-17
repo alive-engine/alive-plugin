@@ -1,0 +1,26 @@
+{
+  "def": "my-deck",
+  "title": "My Deck",
+  "description": "Starter deck — replace def, title, and slides.",
+  "theme": "light",
+  "canvas": "1920x1080",
+  "pdfQuality": "standard",
+  "palette": {
+    "brand": "#8438ec",
+    "accent": "#00b5e0"
+  },
+  "css": [],
+  "js": [],
+  "slides": [
+    {
+      "src": "slides/01-title.html",
+      "class": "hero"
+    },
+    {
+      "src": "slides/02-content.html"
+    },
+    {
+      "src": "slides/03-stats.html"
+    }
+  ]
+}

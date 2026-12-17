@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "alive": {
+      "type": "http",
+      "url": "https://engine.alive.dev/mcp"
+    }
+  }
+}

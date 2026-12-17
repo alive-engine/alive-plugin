@@ -1,0 +1,21 @@
+{
+  "name": "alive",
+  "displayName": "Alive",
+  "description": "Work in Alive from your assistant: rooms, files, views, the Estate, agents and deployments, with the skills Alive agents use. Connects to engine.alive.dev.",
+  "author": {
+    "name": "Alive"
+  },
+  "homepage": "https://docs.alive.dev/start/plugin/",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "alive",
+    "agents",
+    "automation",
+    "mcp",
+    "dashboards",
+    "knowledge"
+  ],
+  "category": "productivity",
+  "mcpServers": ".mcp.json",
+  "skills": "skills/"
+}

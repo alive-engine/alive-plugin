@@ -1,0 +1,11 @@
+{
+  "name": "alive",
+  "version": "1.0.0",
+  "description": "Work in Alive from your assistant: rooms, files, views, the Estate, agents and deployments, with the skills Alive agents use. Connects to engine.alive.dev.",
+  "mcpServers": {
+    "alive": {
+      "type": "http",
+      "url": "https://engine.alive.dev/mcp"
+    }
+  }
+}
