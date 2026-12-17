@@ -25,6 +25,7 @@
         "category": "Productivity",
         "capabilities": [],
         "websiteURL": "https://docs.alive.dev/start/plugin/",
+        "supportURL": "https://alive.dev/support",
         "privacyPolicyURL": "https://alive.dev/privacy",
         "termsOfServiceURL": "https://alive.dev/terms",
         "logo": "assets/logo.svg",

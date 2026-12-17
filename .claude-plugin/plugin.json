@@ -16,6 +16,7 @@
   ],
   "icon": "./assets/logo.png",
   "documentationUrl": "https://docs.alive.dev/start/plugin/",
+  "supportUrl": "https://alive.dev/support",
   "privacyPolicyUrl": "https://alive.dev/privacy",
   "termsOfServiceUrl": "https://alive.dev/terms"
 }
