@@ -1,7 +1,7 @@
 name: Sync
 
-# Mirrors the plugin that engine.alive.dev serves. The marketplace listings are
-# not in the archive, so they stay as committed.
+# Mirrors the plugin that engine.alive.dev serves. The marketplace listings and
+# the MCP Registry entry are not in the archive, so they stay as committed.
 
 on:
   schedule:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Replace the plugin tree
         run: |
-          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name LICENSE \
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name LICENSE ! -name server.json \
             ! -name .claude-plugin ! -name .cursor-plugin -exec rm -rf {} +
           find .claude-plugin .cursor-plugin -mindepth 1 -maxdepth 1 ! -name marketplace.json -exec rm -rf {} +
           unzip -q -o "$RUNNER_TEMP/alive.zip" -d .

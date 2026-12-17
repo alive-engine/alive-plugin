@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.alive/engine",
+  "title": "Alive",
+  "description": "Rooms, files, views, the Estate, agents and deployments in Alive. Sign in with OAuth.",
+  "websiteUrl": "https://docs.alive.dev/start/plugin/",
+  "repository": {
+    "url": "https://github.com/alive-engine/alive-plugin",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://engine.alive.dev/mcp"
+    }
+  ]
+}
