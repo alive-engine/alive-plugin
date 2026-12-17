@@ -1,0 +1,46 @@
+name: Sync
+
+# Mirrors the plugin that engine.alive.dev serves. The marketplace listings are
+# not in the archive, so they stay as committed.
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+
+env:
+  ARCHIVE_URL: https://engine.alive.dev/api/plugin/alive.zip
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the plugin
+        run: curl -fsSL --retry 3 -o "$RUNNER_TEMP/alive.zip" "$ARCHIVE_URL"
+
+      - name: Replace the plugin tree
+        run: |
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name LICENSE \
+            ! -name .claude-plugin ! -name .cursor-plugin -exec rm -rf {} +
+          find .claude-plugin .cursor-plugin -mindepth 1 -maxdepth 1 ! -name marketplace.json -exec rm -rf {} +
+          unzip -q -o "$RUNNER_TEMP/alive.zip" -d .
+
+      - name: Commit and push
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync the plugin from engine.alive.dev"
+          git push
